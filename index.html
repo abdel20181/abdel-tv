@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Abdel TV</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0B0F14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Abdel TV">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="liste" class="ecran">
+  <h1>Abdel TV</h1>
+  <div id="installer" hidden>
+    <p><b>Pour l'avoir comme une appli :</b> touche Partager <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M7 10H5v11h14V10h-2"/></svg> dans Safari, puis « Sur l'écran d'accueil ».</p>
+    <button id="fermerInstaller" aria-label="Fermer">×</button>
+  </div>
+  <div id="grille" class="grille"></div>
+</main>
+
+<main id="chaine" class="ecran" hidden>
+  <header><button class="retour">Chaînes</button><h2 id="nomChaine"></h2></header>
+  <div id="lecteur">
+    <video id="video" controls playsinline hidden></video>
+    <div id="cadre"></div>
+    <div id="message" role="status"></div>
+  </div>
+  <div class="suite">
+    <p id="info"></p>
+    <a id="lienYouTube" class="lien" target="_blank" rel="noopener" hidden>Ouvrir dans YouTube</a>
+    <div id="videos"></div>
+    <h3>Autres chaînes</h3>
+    <div id="autres" class="grille petite"></div>
+  </div>
+</main>
+
+<main id="coran" class="ecran" hidden>
+  <header><button class="retour">Chaînes</button><h2>Coran</h2></header>
+  <div class="outils">
+    <div id="recitateurs" role="group" aria-label="Récitateur"></div>
+    <input id="recherche" type="search" placeholder="Chercher une sourate (nom ou numéro)" aria-label="Chercher une sourate" autocomplete="off" autocorrect="off">
+  </div>
+  <div id="sourates"></div>
+  <p class="credits">Récitations : MP3Quran.net, QuranicAudio.com (Quran Foundation). Texte arabe : Complexe du roi Fahd. Traduction : Muhammad Hamidullah (tanzil.net). Phonétique : corpus.quran.com (GNU GPL). Noms des sourates : quran-json (CC BY 4.0). Usage personnel.</p>
+</main>
+
+<main id="recite" hidden>
+  <div id="feuille">
+    <canvas id="page" aria-hidden="true"></canvas>
+    <div id="contenu">
+      <div id="cadreVerset"><div id="pile">
+        <div id="sAr" lang="ar" dir="rtl"></div>
+        <div id="verset" lang="ar" dir="rtl"></div>
+        <div id="phonetique"></div>
+        <div id="francais"></div>
+      </div></div>
+      <div id="bas">
+        <div id="sNom"></div>
+        <div id="sLigne"><input id="barre" type="range" min="0" max="1000" value="0" aria-label="Position"><span id="sTemps"></span></div>
+        <div id="boutons"></div>
+        <div id="sQui"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<audio id="audio" preload="auto"></audio>
+<script src="outils.js"></script>
+<script src="chaines.js"></script>
+<script src="sourates.js"></script>
+<script src="page.js"></script>
+<script src="youtube.js"></script>
+<script src="coran.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
